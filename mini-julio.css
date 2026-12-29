@@ -1,0 +1,77 @@
+/* Mini Julio uses the approved avatar, not a re-generated face. */
+.companion-brand img{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.companion-brand{display:block;position:relative;overflow:hidden}
+.companion-trigger .companion-orbit,.companion-trigger .companion-inner,.companion-trigger .companion-spark,.companion-trigger .companion-track,.companion-trigger .companion-trail{display:none}
+.companion-trigger .companion-mode{display:none}
+.companion-trigger .companion-brand{animation:none!important}
+.companion-trigger.reacting .companion-brand img{animation:julioNod .65s cubic-bezier(.2,.8,.3,1) both}
+@keyframes julioNod{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-4px) rotate(-2deg)}70%{transform:translateY(1px) rotate(1deg)}}
+.companion-trigger:focus-visible,.julio-options button:focus-visible,.julio-demo-link:focus-visible,.guide-secondary:focus-visible{outline:2px solid #d6be96;outline-offset:4px}
+.guide-secondary{display:block;color:#dfcca8;background:none;border:none;border-top:1px solid #d6be9633;margin:12px 0 4px;padding:12px 0 3px;width:100%;text-align:left;font:inherit;font-size:.8rem;cursor:pointer}
+.companion-caption{color:#d6be96;background:#101919}
+@media(min-width:1180px){
+  .jns-companion{width:100px;right:max(12px,calc((100vw - 1250px)/2 - 114px));bottom:clamp(24px,var(--guide-bottom,36vh),calc(100dvh - 265px));gap:8px}
+  .jns-companion .companion-trigger{width:100px;height:154px;border-radius:16px;border:1px solid #d6be963d;background:linear-gradient(180deg,#15282d80,#0c1111);box-shadow:0 9px 24px #0004;overflow:hidden}
+  .jns-companion .companion-brand{width:100%;height:100%}
+  .jns-companion .companion-brand img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #0006)}
+  .jns-companion .companion-caption{max-width:100px;font-size:11px}
+  .jns-companion .companion-signal{width:100px;max-width:100px}
+  .companion-bubble{right:112px;max-height:calc(100dvh - 95px);overflow:auto}
+}
+@media(max-width:1179px){
+  .guide-dock .companion-trigger{overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 38%,#21404a,#101919)}
+  .guide-dock .companion-brand{width:100%;height:100%}
+  .guide-dock .companion-brand img{position:absolute;width:124px;max-width:none;height:auto;left:50%;top:-1px;transform:translateX(-50%)}
+  .guide-dock .companion-trigger.reacting .companion-brand img{animation:julioMobileNod .55s ease both}
+  @keyframes julioMobileNod{0%,100%{transform:translateX(-50%)}50%{transform:translate(-50%,-2px)}}
+}
+.julio-question{display:flex;align-items:center;gap:18px;padding:18px 20px;background:linear-gradient(110deg,#17292b,#121c1d 60%);border:1px solid #d6be9640;border-radius:10px;margin:24px auto;color:#f2eee5;max-width:100%;position:relative;isolation:isolate}
+.hero>.julio-question{width:min(var(--container),calc(100% - 224px));margin-top:10px;margin-bottom:20px}
+.julio-portrait{flex:0 0 64px;height:90px;overflow:hidden;align-self:center;border-radius:8px;background:#21363a;position:relative}
+.julio-portrait img{position:absolute;width:184px;max-width:none;height:auto;left:50%;top:-2px;transform:translateX(-50%);pointer-events:none}
+.julio-question-copy{flex:1;min-width:0}
+.julio-label{color:#d6be96;font-size:.75rem;font-weight:700;margin-bottom:5px}
+.julio-label span{font-weight:400;color:#a6bab9}
+.julio-question h3{margin:0;font-size:clamp(1rem,2vw,1.25rem);font-weight:700;line-height:1.35;letter-spacing:-.02em}
+.julio-question p{margin:6px 0 10px;line-height:1.5;font-size:.875rem;color:#b9c9c7}
+.julio-options{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.julio-options button,.julio-demo-link{min-height:40px;border:1px solid #d6be9655;border-radius:5px;background:#0e1819;color:#e9dfcd;padding:8px 12px;font:inherit;font-size:.8rem;cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+.julio-options button[aria-pressed=true]{border-color:#d6be96;background:#31413d;color:#fff}
+.julio-demo-link{background:#d6be96;color:#121717;border-color:#d6be96;font-weight:700;margin-top:2px}
+.julio-options button:hover,.julio-demo-link:hover{transform:translateY(-2px);border-color:#f1d7a6;box-shadow:0 4px 14px #d6be961b}
+.julio-demo-link:active,.julio-options button:active{transform:scale(.98)}
+.julio-question.answered{border-color:#d6be9678}
+.julio-enter{animation:julioEnter .58s cubic-bezier(.2,.8,.3,1) both}
+@keyframes julioEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.julio-react .julio-portrait{animation:julioAnswer .6s ease both}
+@keyframes julioAnswer{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg) translateY(-3px)}}
+.guide-target{scroll-margin-top:100px;animation:julioFocus 1.2s ease}
+@keyframes julioFocus{0%,100%{outline:2px solid transparent;outline-offset:4px}35%{outline:2px solid #d6be96;outline-offset:6px}}
+.julio-demo-feedback{display:flex;gap:8px;align-items:center;color:#e3d2af;border-top:1px solid #d6be9633;margin:12px 0 0;padding:8px 0;font-size:.8rem;line-height:1.4}
+.julio-demo-feedback[hidden]{display:none!important}
+.julio-mini{width:30px;height:30px;position:relative;flex:none;border-radius:50%;background:#21363a;overflow:hidden}
+.julio-mini img{position:absolute;width:85px;max-width:none;height:auto;left:50%;top:-1px;transform:translateX(-50%)}
+@media(max-width:1179px){.hero>.julio-question{width:min(var(--container),calc(100% - 48px))}}
+@media(max-width:600px){
+  .hero>.julio-question{width:calc(100% - 32px)}
+  .julio-question{gap:10px;padding:14px 12px;align-items:flex-start}
+  .julio-portrait{flex-basis:44px;height:56px;align-self:flex-start}
+  .julio-portrait img{width:126px}
+  .julio-options button,.julio-demo-link{font-size:.8rem;min-height:44px}
+  .julio-options{gap:6px}
+  .julio-demo-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.companion-trigger.reacting .companion-brand img,.julio-enter,.julio-react .julio-portrait,.guide-target{animation:none!important}.julio-options button,.julio-demo-link,.jns-companion{transition:none!important;transform:none!important}}
+/* The reserved side rail keeps at least a small visual gap from the page. */
+@media(min-width:1180px){
+  .jns-companion,.jns-companion .companion-trigger{width:88px}
+  .jns-companion .companion-trigger{height:144px}
+  .companion-bubble{right:100px}
+  .jns-companion .companion-caption,.jns-companion .companion-signal{max-width:88px;width:88px}
+}
+@media(min-width:1180px) and (min-height:920px){
+  body{overflow-x:clip}
+  .gov-grid{align-items:start}
+  .gov-copy{position:sticky;top:88px}
+}
+.intranet-preview .julio-demo-feedback{color:#235458;border-top-color:#17454b33}

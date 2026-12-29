@@ -1,0 +1,108 @@
+/* JNS Motion Edition. Animations are one-shot or event driven, never a blocking preloader. */
+.hero-copy h1 .cinema-line{display:block;line-height:1.08;}
+.hero-copy h1 .first-line{color:var(--ivory)}
+.cinematic-enabled .hero-copy h1.visible .cinema-line{animation:cinemaType .78s cubic-bezier(.2,.76,.22,1) backwards;animation-delay:120ms}
+.cinematic-enabled .hero-copy h1.visible .cinema-line:nth-child(2){animation-delay:260ms}
+@keyframes cinemaType{from{clip-path:inset(100% 0 0);transform:translateY(22px);opacity:0}to{clip-path:inset(0 -4px -10px);transform:none;opacity:1}}
+.cinematic-enabled .hero .dashboard-wrap.visible{animation:dashArrival .8s var(--ease) backwards;animation-delay:200ms}
+@keyframes dashArrival{from{opacity:0;transform:translate3d(30px,28px,0) scale(.95)}to{opacity:1;transform:none}}
+.dashboard{position:relative}
+.dashboard:after,.chart:after,.bi-preview:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 24%,#d6be960c 48%,#f0d9b827 50%,transparent 73%);opacity:0;transform:translateX(-30%);z-index:2}
+.dashboard-wrap.cinema-live .dashboard:after,.chart.cinema-pulse:after,.bi-preview.cinema-pulse:after{animation:panelLight .78s ease-out both}
+@keyframes panelLight{0%{opacity:0;transform:translateX(-28%)}35%{opacity:1}100%{opacity:0;transform:translateX(25%)}}
+.chart,.bi-preview{position:relative;overflow:hidden}
+.cinematic-enabled .dashboard-wrap .metrics>div{transition:background .35s,border-color .35s}
+.dashboard-wrap.cinema-live .metrics>div{animation:metricSeat .58s var(--ease) backwards}
+.dashboard-wrap.cinema-live .metrics>div:nth-child(2){animation-delay:80ms}.dashboard-wrap.cinema-live .metrics>div:nth-child(3){animation-delay:160ms}
+@keyframes metricSeat{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.cinema-value{animation:valueAccent .6s var(--ease)}
+@keyframes valueAccent{0%,100%{color:var(--ivory)}45%{color:var(--gold);text-shadow:0 0 12px #d6be9640}}
+/* A measured transition between each chapter, with a short gold line led by a moving point. */
+.cinema-chapter{position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#d6be9626 20%,#d6be9626 80%,transparent);z-index:2}
+.cinema-chapter:before{content:"";position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#d6be9680,transparent);transform-origin:left;transform:scaleX(0)}
+.cinema-chapter:after{content:"";position:absolute;left:12%;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0}
+.cinema-section-on>.cinema-chapter:before{animation:chapterTrace .8s var(--ease) both}
+.cinema-section-on>.cinema-chapter:after{animation:chapterPoint .8s var(--ease) both}
+@keyframes chapterTrace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes chapterPoint{0%{left:12%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:88%;opacity:0}}
+.cinematic-enabled .section:not(.hero) .section-title.motion-reveal{transform:translateY(27px)}
+.cinematic-enabled .section:not(.hero) .section-title.motion-reveal.visible{transform:none}
+.section-title>span{position:relative}
+.cinematic-enabled .section-title.visible>span{animation:headingAccent .72s var(--ease) backwards;animation-delay:100ms}
+@keyframes headingAccent{from{color:#aa9c84;opacity:.35}to{color:var(--gold);opacity:1}}
+/* Connected services: draw the spine, then the lateral branches and service cards. */
+.transform-network{isolation:isolate}
+.transform-network:after{content:"";position:absolute;left:50%;height:45%;top:0;width:1px;background:var(--gold);opacity:0}
+.transformation[data-managed=true] .transform-network:after{opacity:1}
+.transformation[data-managed=true].is-transforming .transform-network:after{animation:lineVertical .34s var(--ease) both;transform-origin:top}
+.transformation[data-managed=true].is-transforming .transform-network:before{animation:lineHorizontal .46s var(--ease) both;transform-origin:center;animation-delay:100ms}
+.transformation[data-managed=true].is-transforming .transform-network span{animation:lineVertical .45s var(--ease) both;transform-origin:top;animation-delay:160ms}
+.transformation[data-managed=true].is-transforming .transform-node{animation:serviceSeat .63s var(--ease) both}
+.transformation.is-transforming .transform-node:nth-child(2){animation-delay:60ms}.transformation.is-transforming .transform-node:nth-child(3){animation-delay:110ms}.transformation.is-transforming .transform-node:nth-child(4){animation-delay:160ms}
+.transformation.is-transforming .transform-hub{animation:hubSeat .6s var(--ease)}
+.transformation.is-transforming .transform-result{animation:resultSeat .52s var(--ease)}
+@keyframes lineVertical{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes lineHorizontal{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes serviceSeat{0%{opacity:.15;transform:translateY(16px) scale(.94)}60%{border-color:var(--gold);opacity:1}100%{transform:none;opacity:1}}
+@keyframes hubSeat{0%{transform:scale(.95);opacity:.4}45%{box-shadow:0 0 0 5px #d6be9620}100%{transform:none;opacity:1}}
+@keyframes resultSeat{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
+.ms-architecture.cinema-live .ms-connecting:after,.ms-architecture.reconnecting .ms-connecting:after{animation:lineVertical .5s var(--ease) both}
+.ms-architecture.cinema-live .ms-branch:after,.ms-architecture.reconnecting .ms-branch:after{background:var(--gold);transform-origin:center;animation:lineHorizontal .5s var(--ease) .10s both}
+.ms-architecture.cinema-live .ms-branch span,.ms-architecture.reconnecting .ms-branch span{background:var(--gold);transform-origin:top;animation:lineVertical .44s var(--ease) .24s both}
+.ms-architecture.cinema-live .ms-branch:before,.ms-architecture.reconnecting .ms-branch:before{transform-origin:top;animation:lineVertical .35s var(--ease) both}
+.ms-architecture.cinema-live .ms-products .ms-node,.ms-architecture.reconnecting .ms-products .ms-node{animation:serviceSeat .62s var(--ease) both}
+.ms-architecture.cinema-live .ms-products .ms-node:nth-child(2),.ms-architecture.reconnecting .ms-products .ms-node:nth-child(2){animation-delay:80ms}
+.ms-architecture.cinema-live .ms-products .ms-node:nth-child(3),.ms-architecture.reconnecting .ms-products .ms-node:nth-child(3){animation-delay:160ms}
+.ms-architecture.reconnecting .ms-core{animation:hubSeat .62s var(--ease)}
+.ms-architecture.reconnecting .ms-hybrid-line:not([hidden]){animation:lineVertical .50s var(--ease) both;transform-origin:top}
+.ms-architecture.reconnecting .ms-architecture-result{animation:resultSeat .6s var(--ease)}
+/* Visual overview of the exact selected simulated actions, not a real network. */
+.access-circuit{margin:14px 0 4px;padding:12px;border:1px solid #d6be9630;border-radius:8px;background:radial-gradient(ellipse at 50% 0,#203b3d,#142021 68%);position:relative;overflow:hidden}
+.circuit-hub{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ivory);font-size:.76rem;font-weight:700}
+.circuit-hub:before{content:"";width:8px;height:8px;background:#9dbbad;border-radius:50%;box-shadow:0 0 0 3px #9dbbad19}
+.access-circuit[data-blocked=true] .circuit-hub:before{background:#d6be96;box-shadow:0 0 0 3px #d6be9625}
+.circuit-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;position:relative;margin-top:8px}
+.circuit-items:before{content:"";position:absolute;top:0;left:8.3%;right:8.3%;height:1px;background:#b5c7be50}
+.circuit-item{padding-top:19px;position:relative;text-align:center;color:#a6c3bc}
+.circuit-item:before{content:"";position:absolute;top:0;left:50%;height:18px;width:1px;background:#8fb9aa;transform-origin:top;transition:background .3s,transform .38s}
+.circuit-item:after{content:"";position:absolute;top:7px;left:calc(50% - 2px);width:5px;height:5px;background:#a4c9b8;border-radius:50%;transition:opacity .25s}
+.circuit-chip{display:grid;place-items:center;gap:2px;border:1px solid #72998c65;background:#213b39;border-radius:5px;padding:7px 2px;min-height:42px;transition:background .35s,border .35s,color .35s,transform .35s}
+.circuit-chip b{font-size:.7rem;font-variant-numeric:tabular-nums}.circuit-chip i{font-size:.75rem;font-style:normal;line-height:1}
+.circuit-item[data-state=selected] .circuit-chip{border-color:var(--gold);color:var(--gold);background:#38403a}
+.circuit-item[data-state=working] .circuit-chip{border-color:var(--gold);background:#4a4433;color:var(--gold);animation:hubSeat .5s ease-out}
+.circuit-item[data-state=working]:after{background:var(--gold);animation:signalTravel .3s linear both}
+@keyframes signalTravel{from{transform:translateY(-7px)}to{transform:translateY(10px)}}
+.circuit-item[data-state=done]:before{transform:scaleY(.32);background:#d6be96}
+.circuit-item[data-state=done]:after{opacity:0}
+.circuit-item[data-state=done] .circuit-chip{color:#dfc9a3;border-color:#d6be9666;background:#292b27;animation:cutSeat .5s var(--ease)}
+@keyframes cutSeat{0%{transform:translateY(0);box-shadow:0 0 0 4px #d6be9633}45%{transform:translateY(4px)}100%{transform:none}}
+.offboard-choice.processing{background:linear-gradient(100deg,#3c3b2d,#263a37);animation:rowProcess .45s var(--ease)}
+.offboard-choice.done .offboard-icon,.offboard-choice.done .offboard-state{animation:cutSeat .5s var(--ease)}
+@keyframes rowProcess{from{box-shadow:inset 0 0 0 1px #d6be9699}to{box-shadow:inset 0 0 0 1px transparent}}
+/* The automation visibly advances with a traveling line on the active step. */
+.flow-step{position:relative;overflow:hidden}
+.flow-step.active:before{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform-origin:left;animation:lineHorizontal .55s linear both}
+.flow-step.done .flow-symbol{animation:cutSeat .45s var(--ease)}
+/* The brand is revealed as a single composed image, not a full-screen interstitial. */
+.brand-emblem .emblem-reveal{position:absolute;inset:0;width:100%;height:100%}
+.brand-emblem .emblem-trace{position:absolute;inset:7px;border:1px solid #d6be9670;border-radius:9px;pointer-events:none;opacity:0}
+.brand-emblem.cinema-live .emblem-reveal{animation:emblemExpose .8s var(--ease) both}
+.brand-emblem.cinema-live .emblem-trace{animation:emblemFrame .8s var(--ease) both}
+@keyframes emblemExpose{0%{clip-path:inset(0 46% 0 46%);opacity:.25;transform:scale(1.08)}100%{clip-path:inset(0);opacity:1;transform:none}}
+@keyframes emblemFrame{0%{clip-path:inset(0 50% 0 50%);opacity:0}50%{opacity:1}100%{clip-path:inset(0);opacity:.3}}
+.contact-composition{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.contact-composition span{position:absolute;left:50%;top:46%;width:min(1100px,130vw);aspect-ratio:1;border:1px solid #d6be9619;border-radius:50%;transform:translate(-50%,-50%) scale(.82)}
+.contact-composition span:nth-child(2){width:min(820px,105vw);border-color:#d6be9621}.contact-composition span:nth-child(3){width:min(550px,82vw);border-color:#d6be9630}
+.contact.cinema-section-on .contact-composition span{animation:closingOrbit .8s var(--ease) both}
+.contact.cinema-section-on .contact-composition span:nth-child(2){animation-delay:90ms}.contact.cinema-section-on .contact-composition span:nth-child(3){animation-delay:160ms}
+@keyframes closingOrbit{from{opacity:0;transform:translate(-50%,-50%) scale(.58)}to{opacity:1;transform:translate(-50%,-50%) scale(.82)}}
+.closing-mark{font-family:Manrope,Inter,sans-serif;font-size:clamp(38px,6vw,68px);font-weight:700;letter-spacing:-.09em;line-height:1;margin:0 auto 32px;color:var(--ivory)}
+.closing-mark span{color:var(--gold)}
+.contact.cinema-section-on .closing-mark{animation:markReveal .78s var(--ease) backwards}
+@keyframes markReveal{0%{clip-path:inset(0 100% 0 0);color:transparent;-webkit-text-stroke:1px var(--gold)}100%{clip-path:inset(0);color:var(--ivory);-webkit-text-stroke:0}}
+.julio-question.cinema-answer .julio-question-copy{animation:resultSeat .44s var(--ease)}
+.julio-question.cinema-answer .julio-portrait:after{animation:hubSeat .62s var(--ease)}
+@media(max-width:800px){.cinematic-enabled .hero .dashboard-wrap.visible{animation:mobileDash .65s var(--ease) backwards;animation-delay:80ms}.cinematic-enabled .section:not(.hero) .section-title.motion-reveal{transform:translateY(16px)}.cinematic-enabled .section:not(.hero) .section-title.motion-reveal.visible{transform:none}.hero-copy h1 .cinema-line{line-height:1.12}.contact-composition span{opacity:.6}.closing-mark{margin-bottom:22px}}
+@keyframes mobileDash{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:420px){.access-circuit{padding:10px 7px}.circuit-items{gap:3px}.circuit-chip b{font-size:.65rem}.circuit-chip{min-height:38px}.circuit-hub{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.cinematic-enabled .motion-reveal{transform:none!important;opacity:1!important}.cinema-section-on>.cinema-chapter:before{transform:none}.cinema-chapter:after,.dashboard:after,.chart:after,.bi-preview:after{display:none}.emblem-reveal,.emblem-trace,.cinema-line,.contact-composition span{clip-path:none!important;animation:none!important}.ms-connecting:after{transform:scaleY(1)}.circuit-item[data-state=done]:before{transform:scaleY(.32)}}

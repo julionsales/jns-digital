@@ -1,0 +1,32 @@
+/* Animated full-body character lives only inside the in-content guide cards. */
+.julio-portrait{flex:0 0 clamp(100px,13vw,150px);height:clamp(158px,20vw,220px);align-self:center;background:radial-gradient(ellipse at 50% 56%,#27474c 0,transparent 75%);border-radius:12px;overflow:visible;position:relative;isolation:isolate}
+.julio-portrait::after{content:"";position:absolute;left:20%;right:20%;bottom:1%;height:6px;border-radius:50%;background:#0006;filter:blur(3px);z-index:-1}
+.julio-portrait img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:40% center;transform:none;pointer-events:none;transition:opacity .1s linear}
+.julio-motion-sprite{position:absolute;inset:0;display:block;pointer-events:none;opacity:0;background-image:var(--julio-sprite,none);background-repeat:no-repeat;background-size:1600% 100%;background-position:0 50%}
+.julio-portrait.julio-performing img{opacity:0!important}
+.julio-performing .julio-motion-sprite{opacity:1;animation:julioGesture var(--julio-duration,1440ms) steps(15,end) both}
+@keyframes julioGesture{from{background-position:0% center}to{background-position:100% center}}
+.julio-question{gap:24px}
+.julio-question-copy h3{font-size:clamp(1.1rem,2vw,1.35rem)}
+.julio-question p{font-size:.94rem}
+.julio-enter .julio-portrait{animation:julioEntrance .7s cubic-bezier(.22,.72,.28,1) both}
+@keyframes julioEntrance{0%{transform:translateX(-14px) translateY(3px) rotate(-2deg);opacity:0}55%{transform:translateX(3px) translateY(-3px) rotate(1deg);opacity:1}100%{transform:none;opacity:1}}
+.julio-react .julio-portrait{animation:julioReactBody .6s ease both}
+@keyframes julioReactBody{0%,100%{transform:none}40%{transform:translateY(-5px) rotate(-2deg)}}
+@media(max-width:1179px){.julio-question{gap:16px}}
+@media(max-width:600px){
+ .julio-question{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+ .julio-portrait{width:90px;height:135px}
+ .julio-question-copy h3{font-size:1rem}
+ .julio-question p{font-size:.86rem}
+ .julio-options button{min-height:42px}
+ .julio-demo-link{font-size:.8rem;width:100%}
+}
+@media(max-width:365px){.julio-question{grid-template-columns:66px minmax(0,1fr);gap:8px}.julio-portrait{width:66px;height:99px}}
+@media(prefers-reduced-motion:reduce){
+ .julio-performing .julio-motion-sprite{display:none!important;animation:none!important}
+ .julio-portrait.julio-performing img{opacity:1!important}
+ .julio-enter .julio-portrait,.julio-react .julio-portrait{animation:none!important}
+}
+.hero-copy>.julio-question{margin:26px 0 0;width:100%;max-width:none}
+@media(min-width:1180px){.container,.header-inner,.hero>.julio-question{width:min(var(--container),calc(100% - 104px))}}
