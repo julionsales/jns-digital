@@ -1,0 +1,16 @@
+/* JNS V2.2 - reference motion layer */
+.ref-preloader{position:fixed;inset:0;z-index:300;background:#070909;display:grid;place-content:center;gap:18px;transition:opacity .7s cubic-bezier(.22,1,.36,1),visibility .7s}
+.ref-preloader.done{opacity:0;visibility:hidden}
+.ref-preloader-mark{font-family:Manrope,sans-serif;font-size:76px;font-weight:700;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #d6be96;animation:refFill 1.4s cubic-bezier(.22,1,.36,1) forwards}
+.ref-preloader-mark span{color:#b89b5e;-webkit-text-stroke:0}
+@keyframes refFill{to{color:#f5f3ee}}
+.ref-preloader-line{height:2px;background:#b89b5e;transform:scaleX(0);transform-origin:left;animation:refLine 1.4s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes refLine{to{transform:scaleX(1)}}
+.hero .dashboard{transition:transform .15s linear;transform-style:preserve-3d}
+.hero .dashboard-wrap{perspective:1200px}
+.sectors .sector-grid{display:flex!important;gap:14px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.sectors .sector-grid>div{min-width:240px;scroll-snap-align:start}
+.brand-story .brand-emblem{position:sticky;top:110px}
+.method .method-grid article{transition:opacity .5s,transform .5s}
+@media(max-width:800px){.brand-story .brand-emblem{position:relative;top:auto}.sectors .sector-grid>div{min-width:200px}}
+@media(prefers-reduced-motion:reduce){.ref-preloader{display:none}.hero .dashboard{transition:none}}
