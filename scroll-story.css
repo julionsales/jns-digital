@@ -1,0 +1,8 @@
+/* JNS V2.3 - scroll storytelling */
+.story-logo{position:fixed;inset:0;z-index:250;background:#070909;display:grid;place-items:center;pointer-events:none}
+.story-logo img{width:min(340px,72vw);clip-path:inset(50% 50% 50% 50%);filter:drop-shadow(0 30px 70px #000)}
+.story-logo .story-word{position:absolute;bottom:16vh;font-family:Manrope,sans-serif;font-size:clamp(28px,6vw,54px);font-weight:700;letter-spacing:-.04em;color:#f5f3ee;opacity:0}
+.story-logo .story-word span{color:#b89b5e}
+section{transform-origin:center top}
+.solution-card,.pillar,.demo-preview,.gov-panel,.dashboard{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.story-logo{display:none}}
